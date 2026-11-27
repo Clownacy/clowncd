@@ -38,5 +38,9 @@ else()
 	endif()
 
 	add_subdirectory("libchdr" EXCLUDE_FROM_ALL)
+
+	# Prevent symbols being exported, to improve optimistation.
+	target_compile_definitions(chdr-static PUBLIC CHD_EXPORT=)
+
 	target_link_libraries(clowncd-chd PUBLIC chdr-static)
 endif()
